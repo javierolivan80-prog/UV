@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14253a">
+<title>Mi Universidad</title>
+<style>
+  :root {
+    --navy: #14253a;
+    --bg: #f7f7f8;
+    --banner: #efefef;
+    --card: #ffffff;
+    --border: #d9dde6;
+    --text: #1f2633;
+    --muted: #3a4150;
+    --accent: #e5463d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #cfd3da;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 120px;
+  }
+
+  /* Cabecera */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top) + 64px) 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .brand { font-weight: 700; font-size: 20px; letter-spacing: .3px; }
+  .header-actions { display: flex; gap: 26px; align-items: center; }
+  .icon-btn {
+    background: none; border: 0; color: #fff; cursor: pointer;
+    position: relative; display: grid; place-items: center;
+  }
+  .badge {
+    position: absolute; right: -4px; bottom: -2px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #fff;
+  }
+
+  /* Banner */
+  .banner {
+    background: var(--banner);
+    height: 112px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid #e2e2e2;
+    cursor: pointer;
+  }
+  .banner span { font-size: 16px; color: var(--muted); }
+
+  main { padding: 18px 19px 0; }
+
+  /* Tarjetas grandes */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 19px; margin-bottom: 37px; }
+  .tile {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    height: 183px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 14px;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .tile:active, .row:active { transform: scale(.98); }
+  .tile:hover, .row:hover { box-shadow: 0 2px 10px rgba(20,37,58,.08); }
+  .tile .title { font-size: 15.5px; font-weight: 700; line-height: 1.2; }
+  .tile .sub { font-size: 15.5px; font-weight: 400; color: var(--muted); }
+
+  /* Filas */
+  .rows { display: flex; flex-direction: column; gap: 15px; }
+  .row {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    height: 72px;
+    display: flex; align-items: center;
+    padding: 0 22px 0 17px;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .row svg.ico { width: 30px; height: 30px; flex-shrink: 0; }
+  .row .label { flex: 1; font-size: 16px; font-weight: 700; }
+  .chev { width: 14px; height: 24px; flex-shrink: 0; }
+
+  /* Barra inferior flotante */
+  nav.tabbar {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom) + 12px);
+    left: 50%; transform: translateX(-50%);
+    width: calc(min(460px, 100%) - 36px);
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 36px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.10);
+    display: flex; justify-content: space-between;
+    padding: 4px;
+    z-index: 10;
+  }
+  .tab {
+    flex: 1;
+    background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 2px 5px;
+    border-radius: 30px;
+    color: var(--navy);
+    font-size: 11px; font-weight: 700; line-height: 1;
+    font-family: inherit;
+    letter-spacing: .1px;
+  }
+  .tab svg { width: 26px; height: 26px; }
+  .tab.active { background: rgba(20,37,58,.08); }
+  .tab.active span { color: #2a4a8a; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">Mi Universidad</div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Ventajas">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="8" width="17" height="4" rx=".6"/>
+          <path d="M5 12v8.5h14V12M12 8v12.5"/>
+          <path d="M12 8c-1.5-3.5-5-4-5.2-2S9.5 8 12 8zm0 0c1.5-3.5 5-4 5.2-2S14.5 8 12 8z"/>
+        </svg>
+        <span class="badge"></span>
+      </button>
+      <button class="icon-btn" aria-label="Menú">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 6h18M3 12h13M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" role="button">
+    <span></span>
+    <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+  </div>
+
+  <main>
+    <section class="tiles">
+      <div class="tile" role="button">
+        <svg width="92" height="58" viewBox="0 0 92 58">
+          <rect width="92" height="58" rx="4" fill="#d5d5d5"/>
+          <path d="M52 0h36a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H32z" fill="#c4c4c4"/>
+          <rect x="9" y="15" width="43" height="3.5" rx="1.7" fill="#7c7c7c"/>
+          <g fill="#8e8e8e"><rect x="9" y="23" width="6" height="2.5" rx="1"/><rect x="17" y="23" width="6" height="2.5" rx="1"/><rect x="25" y="23" width="6" height="2.5" rx="1"/><rect x="33" y="23" width="6" height="2.5" rx="1"/><rect x="41" y="23" width="6" height="2.5" rx="1"/></g>
+          <rect x="9" y="32" width="13" height="12" rx="3" fill="#8a8a8a"/>
+          <circle cx="71" cy="29" r="14" fill="#fff"/>
+          <path d="M60.5 38c0-9 3.5-17 10.5-17s10.5 8 10.5 17z" fill="#2a2a2a"/>
+          <ellipse cx="71" cy="31" rx="4.6" ry="5.6" fill="#f2c2b0"/>
+          <path d="M63 41.5c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5a14 14 0 0 1-16 0z" fill="#f2c2b0"/>
+        </svg>
+        <div class="title">Mi carnet<br>universitario</div>
+      </div>
+      <div class="tile" role="button">
+        <svg width="56" height="58" viewBox="0 0 56 58">
+          <rect x="1" y="7" width="54" height="50" rx="4" fill="#e6e6e6"/>
+          <path d="M5 7h46a4 4 0 0 1 4 4v8H1v-8a4 4 0 0 1 4-4z" fill="#5f5f5f"/>
+          <path d="M40 7h11a4 4 0 0 1 4 4v8H37z" fill="#222"/>
+          <path d="M55 19v34a4 4 0 0 1-4 4H19L37 19z" fill="#cfcfcf"/>
+          <rect x="11" y="0" width="2" height="13" rx="1" fill="#222"/>
+          <rect x="43" y="0" width="2" height="13" rx="1" fill="#222"/>
+        </svg>
+        <div class="title">Mi Calendario<div class="sub" id="today"></div></div>
+      </div>
+    </section>
+
+    <section class="rows">
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 16l13-9 13 9v12H3z"/><path d="M8 12V5h10l4 4v6"/><path d="M3 16l13 7 13-7"/>
+          <circle cx="16" cy="25" r="3.5"/><path d="M14.4 25l1.2 1.2 2-2.2"/>
+        </svg>
+        <span class="label">Elecciones al Claustro</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="4" width="28" height="19" rx="1"/><path d="M16 4v19M12 28h8M16 23v5"/>
+          <circle cx="8" cy="10" r="2"/><path d="M4.5 18c0-3 1.6-4.5 3.5-4.5s3.5 1.5 3.5 4.5"/>
+          <circle cx="23" cy="8.5" r="1.5"/><path d="M20.5 13c0-2 1.2-3 2.5-3s2.5 1 2.5 3"/><path d="M19 15.5h8M19 18.5h8"/>
+        </svg>
+        <span class="label">Aula Virtual</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 5h26v4H3z"/><circle cx="7" cy="7" r="3"/><circle cx="25" cy="7" r="3"/>
+          <path d="M7 10v14M25 10v14M11 13v8M14 16v5M17 12v9M20 15v6"/><path d="M4 24h24v3H4zM2 27h28v3H2z"/>
+        </svg>
+        <span class="label">Cultura</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M21 17V3H5v26h11"/><path d="M9 8h8M9 12h8M9 16h5M9 20h5"/>
+          <circle cx="23" cy="24" r="5.5"/><path d="M20.8 24l1.6 1.6 3-3.2"/>
+        </svg>
+        <span class="label">Mis notas</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="3" width="26" height="23" rx="1.5"/><path d="M2 8h26"/>
+          <circle cx="12" cy="17" r="5"/><circle cx="12" cy="16" r="1.8"/><path d="M9 20.5c.8-1.5 1.8-2 3-2s2.2.5 3 2"/>
+          <path d="M20 18l9 4-4 1-2 4z" fill="#fff"/>
+        </svg>
+        <span class="label">Intranet</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+      <div class="row" role="button">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#1f2633" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="4" y="3" width="24" height="26" rx="2"/><path d="M9 10h14M9 15h14M9 20h9"/>
+        </svg>
+        <span class="label">Secretaría</span>
+        <svg class="chev" viewBox="0 0 14 24" fill="none" stroke="#1f2633" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="19" height="17" rx="1"/><path d="M2 6h19"/><circle cx="9" cy="13" r="3.5"/><circle cx="9" cy="12.3" r="1.2"/><path d="M15 14l7 3-3 .8-1.5 3z" fill="#fff"/></svg>
+      <span>Intranet</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+      <span>Destacados</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 9L12 4l10.5 5L12 14z"/><path d="M6 11.2V16c2 2 10 2 12 0v-4.8M21 9.5v6"/><rect x="20" y="15.5" width="2" height="3.5" fill="currentColor"/></svg>
+      <span>Académico</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 17V10a6 6 0 0 1 12 0v7l2 2H4z"/><path d="M10 21.5h4"/><path d="M12 2v2"/></svg>
+      <span>Notificaciones</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+  // Fecha de hoy en "07 de diciembre"
+  const d = new Date();
+  const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  document.getElementById("today").textContent =
+    String(d.getDate()).padStart(2, "0") + " de " + meses[d.getMonth()];
+
+  // Pestañas
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+  }));
+</script>
+</body>
+</html>
